@@ -1,7 +1,7 @@
 {
   "name": "bangerbench",
   "displayName": "BangerBench",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Score a song: a Viral Score out of 100, checks on the sound, sung words, hook, lyrics and rhythm, and up to three fixes.",
   "author": {"name": "BangerBench", "email": "contact@bangerbench.com", "url": "https://bangerbench.com"},
   "homepage": "https://bangerbench.com/developers",

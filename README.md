@@ -4,7 +4,7 @@ A skill that lets an AI agent score a song with [BangerBench](https://bangerbenc
 checks on the sound, sung words, hook, lyrics and rhythm, and up to three fixes. The score is feedback, not a
 forecast.
 
-Version 1.1.0. This repository is built by a script. Changes made here by hand are replaced.
+Version 1.1.1. This repository is built by a script. Changes made here by hand are replaced.
 
 ## Install
 

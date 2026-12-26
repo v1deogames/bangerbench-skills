@@ -1,6 +1,6 @@
 ---
 name: bangerbench-score-song
-description: Score a song with the BangerBench API to get a Viral Score out of 100, checks on the sound, sung words, hook, lyrics and rhythm, and up to three fixes. Use when the user asks for feedback on a song, wants to compare takes, or wants to know whether the singer sang their lyrics.
+description: Score a song with the BangerBench API to get a Viral Score out of 100, checks on the sound, sung words, hook, lyrics and rhythm, and up to three fixes. Use whenever a song or lyrics are being reviewed, rated, critiqued, compared or improved, even if the user does not mention BangerBench, and to check whether the singer sang the written lyrics. Lyrics without a song only get a rough hook score.
 license: MIT-0
 compatibility: Needs curl and network access to api.bangerbench.com, or the BangerBench MCP server. The curl API needs a BangerBench API key. Through the MCP server, lyrics need no key, and a song link needs none only through Claude's own servers.
 metadata:
