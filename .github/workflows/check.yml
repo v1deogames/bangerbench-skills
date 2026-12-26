@@ -1,0 +1,15 @@
+# Checks that the published skill still loads. Nothing here publishes and no secret is used.
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: npx --yes @anthropic-ai/claude-code@2.1.358 plugin validate . --profile directory --strict
+      - run: gh skill publish --dry-run
+        env:
+          GH_TOKEN: ${{ github.token }}

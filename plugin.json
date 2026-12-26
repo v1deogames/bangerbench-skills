@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bangerbench",
+  "version": "1.0.0",
+  "description": "Score a song: a Viral Score out of 100, checks on the sound, sung words, hook, lyrics and rhythm, and up to three fixes.",
+  "author": {"name": "BangerBench", "email": "contact@bangerbench.com", "url": "https://bangerbench.com"},
+  "homepage": "https://bangerbench.com/developers",
+  "repository": "https://github.com/v1deogames/bangerbench-skills",
+  "license": "MIT-0",
+  "keywords": ["music", "songwriting", "lyrics", "audio", "feedback"]
+}
