@@ -2,14 +2,14 @@
 name: bangerbench-score-song
 description: Score a song with the BangerBench API to get a Viral Score out of 100, checks on the sound, sung words, hook, lyrics and rhythm, and up to three fixes. Use when the user asks for feedback on a song, wants to compare takes, or wants to know whether the singer sang their lyrics.
 license: MIT-0
-compatibility: Needs curl and network access to api.bangerbench.com, or the BangerBench MCP server. Needs a BangerBench API key.
+compatibility: Needs curl and network access to api.bangerbench.com, or the BangerBench MCP server. The curl API needs a BangerBench API key. Through the MCP server, lyrics need no key, and a song link needs none only through Claude's own servers.
 metadata:
   openclaw:
     primaryEnv: BANGERBENCH_API_KEY
     envVars:
       - name: BANGERBENCH_API_KEY
         required: false
-        description: BangerBench API key. The skill can create a free one if the user agrees.
+        description: BangerBench API key. Needed for the curl API, and for song links through the MCP server except through Claude's own servers. The skill can create a free one if the user agrees.
     requires:
       bins: [curl]
     homepage: https://bangerbench.com/developers
@@ -30,12 +30,18 @@ Everything needed to score is in this file. For people, the full developer page 
 
 - The song link and any lyrics go to BangerBench, at `api.bangerbench.com` or `bangerbench.com/mcp`. The API key goes there and nowhere else.
 - BangerBench fetches the file once and analyzes the first 100 seconds. Lyrics (yours, or the words heard in the song) go to AI model providers for checking. If the scoring engine is unavailable, the audio goes to one too.
-- With a free key, the API does not save your song, link, lyrics or score after it has answered. It keeps a hash of the key, a hash of the network address that made it, and daily counts for the limits. The website works differently and keeps a private copy for up to 30 days.
+- With a free key or none, BangerBench does not save your song, link, lyrics or score after it has answered. It keeps a hash of the key, a hash of the network address that made it, and daily counts for the limits and of calls. The website works differently and keeps a private copy for up to 30 days.
 - Privacy page: https://bangerbench.com/privacy
+
+## When a key is needed
+
+- The curl API always needs a key.
+- Through the MCP server (`https://bangerbench.com/mcp`), lyrics need no key.
+- A song link without a key works only through the MCP server, and only when the call comes from Claude's own servers, within a small daily limit shared by all Claude users. Everywhere else, including a coding agent on the user's computer, a free key is needed.
 
 ## Get a key
 
-A key is needed for every score. Use `BANGERBENCH_API_KEY` if it is already set. If it is not, ask the user before creating one.
+Use `BANGERBENCH_API_KEY` if it is already set. If it is not, ask the user before creating one.
 
 ```sh
 curl -X POST https://api.bangerbench.com/v1/keys
@@ -47,7 +53,7 @@ A free key allows 3 song calls a day. A network can create 3 keys a day. All fre
 
 ## Score a song
 
-If the BangerBench MCP server (`https://bangerbench.com/mcp`, with the same key) is connected, call its `score_song` tool with `audio_url`, and `lyrics` if the user has them. Otherwise call the API:
+If the BangerBench MCP server is connected, call its `score_song` tool with `audio_url`, and `lyrics` if the user has them. If it refuses the link for lack of a key, get a key as above and either connect the server with it (`Authorization: Bearer <key>`) or call the API. Without the MCP server, call the API:
 
 ```sh
 curl -m 300 -X POST https://api.bangerbench.com/v1/score \
