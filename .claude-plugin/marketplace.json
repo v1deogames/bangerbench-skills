@@ -1,7 +1,7 @@
 {
   "name": "bangerbench",
   "description": "Song feedback from BangerBench.",
-  "owner": {"name": "BangerBench", "email": "contact@bangerbench.com"},
+  "owner": {"name": "BangerBench", "email": "support@bangerbench.com"},
   "plugins": [
     {"name": "bangerbench", "source": "./", "description": "Score a song and get up to three fixes."}
   ]
